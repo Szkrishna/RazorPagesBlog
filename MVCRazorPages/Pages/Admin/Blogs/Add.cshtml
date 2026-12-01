@@ -15,46 +15,46 @@
         <form method="post">
             <div class="mb-3">
                 <label for="heading" class="form-label">Heading</label>
-                <input type="text" class="form-control" id="heading">
+                <input type="text" class="form-control" id="heading" name="heading" asp-for="AddBlogRequest.Heading">
             </div>
 
             <div class="mb-3">
                 <label for="pageTitle" class="form-label">Page Title</label>
-                <input type="text" class="form-control" id="pageTitle">
+                <input type="text" class="form-control" id="pageTitle" name="pageTitle" asp-for="AddBlogRequest.PageTitle">
             </div>
 
             <div class="mb-3">
                 <label for="content" class="form-label">Content</label>
-                <textarea class="form-control" id="content"></textarea>
+                <textarea class="form-control" id="content" name="content" asp-for="AddBlogRequest.Content"></textarea>
             </div>
 
             <div class="mb-3">
                 <label for="shortDescription" class="form-label">Short Description</label>
-                <input type="text" class="form-control" id="shortDescription">
+                <input type="text" class="form-control" id="shortDescription" name="shortDescription" asp-for="AddBlogRequest.ShortDescription">
             </div>
 
             <div class="mb-3">
                 <label for="featuredImageUrl" class="form-label">Featured Image Url</label>
-                <input type="text" class="form-control" id="featuredImageUrl">
+                <input type="text" class="form-control" id="featuredImageUrl" name="featureImageUrl" asp-for="AddBlogRequest.FeatureImageUrl">
             </div>
 
             <div class="mb-3">
                 <label for="urlHandle" class="form-label">Url Handle</label>
-                <input type="text" class="form-control" id="urlHandle">
+                <input type="text" class="form-control" id="urlHandle" name="urlHandle" asp-for="AddBlogRequest.UrlHandle">
             </div>
 
             <div class="mb-3">
                 <label for="publishedDate" class="form-label">Published Date</label>
-                <input type="date" class="form-control" id="publishedDate">
+                <input type="date" class="form-control" id="publishedDate" name="publishedDate" asp-for="AddBlogRequest.PublishedDate">
             </div>
 
             <div class="mb-3">
                 <label for="author" class="form-label">Author</label>
-                <input type="text" class="form-control" id="author">
+                <input type="text" class="form-control" id="author" name="author" asp-for="AddBlogRequest.Author">
             </div>
 
             <div class="mb-3 form-check">
-                <input type="checkbox" class="form-check-input" id="isVisible" value="">
+                <input type="checkbox" class="form-check-input" id="isVisible" asp-for="AddBlogRequest.Visible">
                 <label class="form-check-label" for="isVisible">Is Visible</label>
             </div>
 
