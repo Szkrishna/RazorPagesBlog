@@ -40,6 +40,9 @@ namespace MVCRazorPages.Pages.Admin.Blogs
 
             _razorDbContext.BlogPosts.Add(blogPost);
             _razorDbContext.SaveChanges();
+
+            ModelState.Clear();
+            AddBlogRequest = new AddBlogPost();
         }
     }
 }

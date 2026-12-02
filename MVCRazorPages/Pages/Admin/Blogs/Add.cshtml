@@ -4,61 +4,63 @@
 }
 
 
-<div class="bg-secondary bg-opacity-10 py-2 mb-5">
+<div class="bg-secondary bg-opacity-10 py-2 mb-4">
     <div class="container">
         <h1>Add Blog Post</h1>
     </div>
 </div>
 
-<div>
-    <div class="container">
-        <form method="post">
-            <div class="mb-3">
-                <label for="heading" class="form-label">Heading</label>
-                <input type="text" class="form-control" id="heading" name="heading" asp-for="AddBlogRequest.Heading">
-            </div>
 
-            <div class="mb-3">
-                <label for="pageTitle" class="form-label">Page Title</label>
-                <input type="text" class="form-control" id="pageTitle" name="pageTitle" asp-for="AddBlogRequest.PageTitle">
-            </div>
+<div class="container">
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.Heading" class="form-label">Heading</label>
+            <input type="text" class="form-control" asp-for="AddBlogRequest.Heading">
+        </div>
 
-            <div class="mb-3">
-                <label for="content" class="form-label">Content</label>
-                <textarea class="form-control" id="content" name="content" asp-for="AddBlogRequest.Content"></textarea>
-            </div>
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.PageTitle" class="form-label">Page Title</label>
+            <input type="text" class="form-control" asp-for="AddBlogRequest.PageTitle">
+        </div>
 
-            <div class="mb-3">
-                <label for="shortDescription" class="form-label">Short Description</label>
-                <input type="text" class="form-control" id="shortDescription" name="shortDescription" asp-for="AddBlogRequest.ShortDescription">
-            </div>
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.Content" class="form-label">Content</label>
+            <textarea class="form-control" asp-for="AddBlogRequest.Content"></textarea>
+        </div>
 
-            <div class="mb-3">
-                <label for="featuredImageUrl" class="form-label">Featured Image Url</label>
-                <input type="text" class="form-control" id="featuredImageUrl" name="featureImageUrl" asp-for="AddBlogRequest.FeatureImageUrl">
-            </div>
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.ShortDescription" class="form-label">Short Description</label>
+            <input type="text" class="form-control" asp-for="AddBlogRequest.ShortDescription">
+        </div>
 
-            <div class="mb-3">
-                <label for="urlHandle" class="form-label">Url Handle</label>
-                <input type="text" class="form-control" id="urlHandle" name="urlHandle" asp-for="AddBlogRequest.UrlHandle">
-            </div>
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.FeatureImageUrl" class="form-label">Feature Image Url</label>
+            <input type="text" class="form-control" asp-for="AddBlogRequest.FeatureImageUrl">
+        </div>
 
-            <div class="mb-3">
-                <label for="publishedDate" class="form-label">Published Date</label>
-                <input type="date" class="form-control" id="publishedDate" name="publishedDate" asp-for="AddBlogRequest.PublishedDate">
-            </div>
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.UrlHandle" class="form-label">Url Handle</label>
+            <input type="text" class="form-control" asp-for="AddBlogRequest.UrlHandle">
+        </div>
 
-            <div class="mb-3">
-                <label for="author" class="form-label">Author</label>
-                <input type="text" class="form-control" id="author" name="author" asp-for="AddBlogRequest.Author">
-            </div>
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.PublishedDate" class="form-label">Published Date</label>
+            <input type="date" class="form-control" asp-for="AddBlogRequest.PublishedDate">
+        </div>
 
-            <div class="mb-3 form-check">
-                <input type="checkbox" class="form-check-input" id="isVisible" asp-for="AddBlogRequest.Visible">
-                <label class="form-check-label" for="isVisible">Is Visible</label>
-            </div>
+        <div class="mb-3">
+            <label asp-for="AddBlogRequest.Author" class="form-label">Author</label>
+            <input type="text" class="form-control" asp-for="AddBlogRequest.Author">
+        </div>
 
-            <button type="submit" class="btn btn-primary">Submit</button>
-        </form>
-    </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input"
+                   asp-for="AddBlogRequest.Visible">
+            <label asp-for="AddBlogRequest.Visible" class="form-check-label">
+                Is Visible
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
 </div>
