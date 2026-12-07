@@ -9,28 +9,39 @@
     </div>
 </div>
 
-<div class="container">
-    <table class="table">
-        <thead>
-            <tr>
-                <th scope="col">Id</th>
-                <th scope="col">Heading</th>
-                <th scope="col">Short Description</th>
-                <th scope="col">Published Date</th>
-                <th scope="col">Author</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var blogPost in Model.BlogPosts)
-            {
+@if (Model.BlogPosts != null && Model.BlogPosts.Count > 0)
+{
+    <div class="container">
+        <table class="table">
+            <thead>
                 <tr>
-                    <td>@blogPost.Id</td>
-                    <td>@blogPost.Heading</td>
-                    <td>@blogPost.ShortDescription</td>
-                    <td>@blogPost.PublishedDate</td>
-                    <td>@blogPost.Author</td>
+                    <th scope="col">Id</th>
+                    <th scope="col">Heading</th>
+                    <th scope="col">Short Description</th>
+                    <th scope="col">Published Date</th>
+                    <th scope="col">Author</th>
+                    <th> </th>
                 </tr>
-            }   
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var blogPost in Model.BlogPosts)
+                {
+                    <tr>
+                        <td>@blogPost.Id</td>
+                        <td>@blogPost.Heading</td>
+                        <td>@blogPost.ShortDescription</td>
+                        <td>@blogPost.PublishedDate</td>
+                        <td>@blogPost.Author</td>
+                        <td><a class="btn btn-sm btn-primary" href="/Admin/Blogs/Edit/@blogPost.Id">View</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="container">
+        <p>No blog posts found.</p>
+    </div>
+}

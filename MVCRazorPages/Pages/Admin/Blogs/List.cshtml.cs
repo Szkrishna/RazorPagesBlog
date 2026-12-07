@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 using MVCRazorPages.Data;
 using MVCRazorPages.Model.Domain;
 
@@ -16,9 +17,9 @@ namespace MVCRazorPages.Pages.Admin.Blogs
             _razorDbContext = razorDbContext;
         }
 
-        public void OnGet()
+        public async Task OnGetAsync()
         {
-            BlogPosts = _razorDbContext.BlogPosts.ToList();
+            BlogPosts = await _razorDbContext.BlogPosts.ToListAsync();
         }
     }
 }

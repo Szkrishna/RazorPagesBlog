@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCRazorPages.Migrations
 {
     [DbContext(typeof(RazorDbContext))]
-    [Migration("20261201200056_Changed blog post model field")]
-    partial class Changedblogpostmodelfield
+    [Migration("20261202213346_Changed Id field type from int to guid")]
+    partial class ChangedIdfieldtypefrominttoguid
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,11 +27,9 @@ namespace MVCRazorPages.Migrations
 
             modelBuilder.Entity("MVCRazorPages.Model.Domain.BlogPost", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Author")
                         .IsRequired()

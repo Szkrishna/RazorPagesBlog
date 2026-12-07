@@ -23,7 +23,7 @@ namespace MVCRazorPages.Pages.Admin.Blogs
         {
         }
 
-        public void OnPost()
+        public async Task<IActionResult> OnPostAsync()
         {
             var blogPost = new BlogPost
             {
@@ -38,11 +38,10 @@ namespace MVCRazorPages.Pages.Admin.Blogs
                 Visible = AddBlogRequest.Visible
             };
 
-            _razorDbContext.BlogPosts.Add(blogPost);
-            _razorDbContext.SaveChanges();
+            await _razorDbContext.BlogPosts.AddAsync(blogPost);
+            await _razorDbContext.SaveChangesAsync();
 
-            ModelState.Clear();
-            AddBlogRequest = new AddBlogPost();
+            return RedirectToPage("/Admin/Blogs/List");
         }
     }
 }
